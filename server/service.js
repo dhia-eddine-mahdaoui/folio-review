@@ -5,8 +5,8 @@ import { analyzeLines,receiptCheck } from '../src/findings.ts'
 const byteLimit=8*1024*1024
 const selection={metric:{type:'string',description:'Optional canonical metric, e.g. net_income'},page:{type:'integer',minimum:1,description:'Optional source page'},offset:{type:'integer',minimum:0},limit:{type:'integer',minimum:1,description:'Maximum findings returned. Use next_offset to continue.'}}
 const inputs={
-  analyze_text:{description:'Extract proposed financial and receipt fields from page-ordered text. Returns amount, unit, period and source evidence.',inputSchema:{type:'object',properties:{...selection,pages:{type:'array',items:{type:'string'},minItems:1,maxItems:150}},required:['pages']}},
-  analyze_pdf:{description:'Extract fields from a base64 PDF (up to 6 MiB). Reports pages requiring OCR.',inputSchema:{type:'object',properties:{...selection,pdf_base64:{type:'string',description:'PDF bytes encoded as base64'}},required:['pdf_base64']}}
+  analyze_text:{annotations:{readOnlyHint:true,destructiveHint:false,idempotentHint:true,openWorldHint:false},description:'Extract proposed financial and receipt fields from page-ordered text. Returns amount, unit, period and source evidence.',inputSchema:{type:'object',properties:{...selection,pages:{type:'array',items:{type:'string'},minItems:1,maxItems:150}},required:['pages']}},
+  analyze_pdf:{annotations:{readOnlyHint:true,destructiveHint:false,idempotentHint:true,openWorldHint:false},description:'Extract fields from a base64 PDF (up to 6 MiB). Reports pages requiring OCR.',inputSchema:{type:'object',properties:{...selection,pdf_base64:{type:'string',description:'PDF bytes encoded as base64'}},required:['pdf_base64']}}
 }
 function textAnalysis(pages){
   if(!Array.isArray(pages)||!pages.length||pages.length>150||pages.some(p=>typeof p!=='string')||pages.reduce((n,p)=>n+p.length,0)>1500000)throw Error('Provide 1–150 text pages totaling up to 1.5 million characters.')
