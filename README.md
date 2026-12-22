@@ -111,6 +111,12 @@ In the demo, Claude Code runs `run_workpaper_tieout`, finds the 0.2 USD million 
 claude mcp add folio-analysis -- npx -y folio-review-mcp
 ```
 
+Or run it with Docker:
+
+```bash
+claude mcp add folio-analysis -- docker run -i --rm ghcr.io/dhia-eddine-mahdaoui/folio-review-mcp
+```
+
 From a clone, `npm ci && npm run build:mcp` builds the same server into `dist/mcp/folio-mcp.mjs`.
 
 It reads text from PDFs but doesn't run OCR; pages without a text layer come back in `needs_ocr`.
