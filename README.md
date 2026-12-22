@@ -58,7 +58,16 @@ Download Folio from the **[latest release](https://github.com/dhia-eddine-mahdao
 
 The release also includes an illustrated guide. The desktop launcher starts the local service and opens Folio in a standalone window when the default browser supports Chromium app mode; other browsers open it in a tab with the same profile and library.
 
-To uninstall, use **Installed apps** on Windows or run the installed `uninstall.sh` on Linux. Folio keeps any agent skills you edited yourself.
+**Only need the checks in your AI assistant?** You can skip the desktop app and add the analysis server from npm (Node 22 or newer) or Docker:
+
+```bash
+claude mcp add folio-analysis -- npx -y folio-review-mcp
+claude mcp add folio-analysis -- docker run -i --rm ghcr.io/dhia-eddine-mahdaoui/folio-review-mcp   # or with Docker
+```
+
+[More about the server](#use-it-with-ai-agents-mcp)
+
+To uninstall the desktop app, use **Installed apps** on Windows or run the installed `uninstall.sh` on Linux. Folio keeps any agent skills you edited yourself.
 
 ## Use it
 
