@@ -2,7 +2,7 @@
   "manifest_version": "0.3",
   "name": "folio-review",
   "display_name": "Folio Review",
-  "version": "3.0.0",
+  "version": "3.0.1",
   "description": "Extract financial figures and receipt fields from PDFs or page text, with page-level source evidence and arithmetic checks.",
   "long_description": "Folio's analysis tools as a local MCP server. analyze_pdf reads a base64 PDF (up to 150 pages) and analyze_text reads page-ordered text. Both return proposed figures with amount, unit, period and the source page and line, plus arithmetic and receipt checks and review flags for anything ambiguous. Pages without a text layer are listed in needs_ocr. Everything runs on your computer; nothing is uploaded. The Folio desktop workbench adds OCR, reviewer approval and workpaper tools.",
   "author": { "name": "Dhia Eddine Mahdaoui", "url": "https://github.com/dhia-eddine-mahdaoui" },

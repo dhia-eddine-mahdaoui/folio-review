@@ -1,0 +1,16 @@
+{
+  "name": "folio-review-mcp",
+  "version": "3.0.1",
+  "description": "MCP server that extracts financial figures and receipt fields from PDFs or page text, with source pages and arithmetic checks.",
+  "mcpName": "io.github.dhia-eddine-mahdaoui/folio-review",
+  "type": "module",
+  "bin": { "folio-review-mcp": "folio-mcp.mjs" },
+  "files": ["folio-mcp.mjs", "README.md", "LICENSE"],
+  "engines": { "node": ">=22" },
+  "keywords": ["mcp", "mcp-server", "finance", "pdf", "financial-statements", "receipts", "extraction"],
+  "repository": { "type": "git", "url": "git+https://github.com/dhia-eddine-mahdaoui/folio-review.git" },
+  "homepage": "https://github.com/dhia-eddine-mahdaoui/folio-review#use-it-with-ai-agents-mcp",
+  "bugs": "https://github.com/dhia-eddine-mahdaoui/folio-review/issues",
+  "author": "Dhia Eddine Mahdaoui",
+  "license": "MIT"
+}

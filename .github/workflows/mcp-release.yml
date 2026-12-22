@@ -1,0 +1,77 @@
+# On an mcp-v* tag (mcp-v3.0.1, ...): build the stdio MCP server, publish it to npm
+# as folio-review-mcp with provenance (skipped if that version is already on npm),
+# then publish server.json to the official MCP Registry.
+# npm/package.json, mcpb/manifest.json, server.json and the tag must carry the same version.
+# npm uses trusted publishing (npmjs.com > folio-review-mcp > Settings > Trusted publisher:
+# this repository, workflow mcp-release.yml, environment npm).
+name: MCP release
+
+on:
+  push:
+    tags: ["mcp-v*"]
+
+jobs:
+  npm:
+    runs-on: ubuntu-latest
+    environment:
+      name: npm
+      url: https://www.npmjs.com/package/folio-review-mcp
+    permissions:
+      id-token: write
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          registry-url: https://registry.npmjs.org
+      - name: Check the versions agree
+        run: |
+          V=${GITHUB_REF_NAME#mcp-v}
+          for f in npm/package.json mcpb/manifest.json server.json; do
+            [ "$(jq -r .version $f)" = "$V" ] || { echo "$f is not $V"; exit 1; }
+          done
+          [ "$(jq -r '.packages[] | select(.registryType=="npm") | .version' server.json)" = "$V" ] || { echo "server.json npm package is not $V"; exit 1; }
+      - run: npm install -g npm@11
+      - run: npm ci --ignore-scripts
+      - run: node scripts/build-mcp.mjs
+      - run: cp dist/mcp/folio-mcp.mjs LICENSE npm/
+      - name: Smoke test
+        run: |
+          printf '%s\n' '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-06-18","capabilities":{},"clientInfo":{"name":"ci","version":"1"}}}' '{"jsonrpc":"2.0","id":2,"method":"tools/list"}' \
+            | timeout 20 node npm/folio-mcp.mjs | grep -q analyze_pdf
+      - name: Publish unless this version is already on npm
+        working-directory: npm
+        run: |
+          V=$(jq -r .version package.json)
+          if npm view "folio-review-mcp@$V" version >/dev/null 2>&1; then echo "folio-review-mcp@$V is already on npm"; exit 0; fi
+          npm publish --provenance --access public
+
+  mcp-registry:
+    needs: npm
+    runs-on: ubuntu-latest
+    permissions:
+      id-token: write
+      contents: read
+    env:
+      MCP_PUBLISHER_VERSION: v1.8.41
+    steps:
+      - uses: actions/checkout@v4
+      - uses: sigstore/cosign-installer@v3
+      - name: Install mcp-publisher (pinned, signature checked)
+        run: |
+          F=mcp-publisher_linux_amd64.tar.gz
+          U=https://github.com/modelcontextprotocol/registry/releases/download/$MCP_PUBLISHER_VERSION
+          curl -fsSLO "$U/$F" && curl -fsSLO "$U/$F.sigstore.json"
+          cosign verify-blob --bundle "$F.sigstore.json" \
+            --certificate-identity "https://github.com/modelcontextprotocol/registry/.github/workflows/release.yml@refs/tags/$MCP_PUBLISHER_VERSION" \
+            --certificate-oidc-issuer https://token.actions.githubusercontent.com "$F"
+          tar xzf "$F" mcp-publisher
+      - name: Check the bundle matches server.json
+        run: |
+          URL=$(jq -r '.packages[] | select(.registryType=="mcpb") | .identifier' server.json)
+          WANT=$(jq -r '.packages[] | select(.registryType=="mcpb") | .fileSha256' server.json)
+          GOT=$(curl -fsSL "$URL" | sha256sum | cut -d' ' -f1)
+          [ "$GOT" = "$WANT" ] || { echo "sha256 of $URL is $GOT, server.json says $WANT"; exit 1; }
+      - run: ./mcp-publisher login github-oidc
+      - run: ./mcp-publisher publish

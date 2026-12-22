@@ -103,11 +103,13 @@ In the demo, Claude Code runs `run_workpaper_tieout`, finds the 0.2 USD million 
 | `review_finding_draft` | off by default | Lets the MCP Apps card's **Approve & Verify** button act, signed with your reviewer name. Activity history records card approvals as such. |
 | `folio://workpapers/active/unresolved`, `folio://workpapers/active/variances`, `folio://register/verified` | read only | Unresolved findings, reconciliation variances and verified figures, through the live browser connection. |
 
-**Without the desktop app.** The two analysis tools also run as a standalone stdio MCP server that needs only Node 22 or newer. In Claude Desktop, download `folio-review-mcp-x.y.z.mcpb` from the [releases](https://github.com/dhia-eddine-mahdaoui/folio-review/releases) and open it. From a clone, run `npm ci && npm run build:mcp`, then add it to Claude Code with:
+**Without the desktop app.** The two analysis tools also run as a standalone stdio MCP server that needs only Node 22 or newer. In Claude Desktop, download `folio-review-mcp-x.y.z.mcpb` from the [releases](https://github.com/dhia-eddine-mahdaoui/folio-review/releases) and open it. With Claude Code, or any client that runs stdio servers, use the [npm package](https://www.npmjs.com/package/folio-review-mcp):
 
 ```bash
-claude mcp add folio-analysis -- node /path/to/folio-review/dist/mcp/folio-mcp.mjs
+claude mcp add folio-analysis -- npx -y folio-review-mcp
 ```
+
+From a clone, `npm ci && npm run build:mcp` builds the same server into `dist/mcp/folio-mcp.mjs`.
 
 It reads text from PDFs but doesn't run OCR; pages without a text layer come back in `needs_ocr`.
 
