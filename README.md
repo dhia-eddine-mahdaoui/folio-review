@@ -103,6 +103,14 @@ In the demo, Claude Code runs `run_workpaper_tieout`, finds the 0.2 USD million 
 | `review_finding_draft` | off by default | Lets the MCP Apps card's **Approve & Verify** button act, signed with your reviewer name. Activity history records card approvals as such. |
 | `folio://workpapers/active/unresolved`, `folio://workpapers/active/variances`, `folio://register/verified` | read only | Unresolved findings, reconciliation variances and verified figures, through the live browser connection. |
 
+**Without the desktop app.** The two analysis tools also run as a standalone stdio MCP server that needs only Node 22 or newer. In Claude Desktop, download `folio-review-mcp-x.y.z.mcpb` from the [releases](https://github.com/dhia-eddine-mahdaoui/folio-review/releases) and open it. From a clone, run `npm ci && npm run build:mcp`, then add it to Claude Code with:
+
+```bash
+claude mcp add folio-analysis -- node /path/to/folio-review/dist/mcp/folio-mcp.mjs
+```
+
+It reads text from PDFs but doesn't run OCR; pages without a text layer come back in `needs_ocr`.
+
 `GET /api/v2` describes the wire format. The private hosted Site exposes the same `/mcp` route (analysis tools only) behind Sites authentication.
 
 **Agent skills.** In Folio Desktop, **Agent MCP & Bridge** can preview, install or customize the `folio-review` skill for detected Codex, Claude Code, Gemini CLI and Cursor profiles. **Test connection** checks that Folio MCP responds and advertises its tools. Start a new agent session after installing or updating the skill. Installed agents can also use the bundled CLI to extract and OCR PDFs while the workbench is closed.

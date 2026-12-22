@@ -1,0 +1,16 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.dhia-eddine-mahdaoui/folio-review",
+  "title": "Folio Review",
+  "description": "Extract financial figures and receipt fields from PDFs or text, with source pages and checks.",
+  "repository": { "url": "https://github.com/dhia-eddine-mahdaoui/folio-review", "source": "github" },
+  "version": "3.0.0",
+  "packages": [
+    {
+      "registryType": "mcpb",
+      "identifier": "https://github.com/dhia-eddine-mahdaoui/folio-review/releases/download/mcp-v3.0.0/folio-review-mcp-3.0.0.mcpb",
+      "fileSha256": "f205b32e87a673a350c0d9d52cb0eb26d9f85410ae5cf80d2d864119057eab9c",
+      "transport": { "type": "stdio" }
+    }
+  ]
+}

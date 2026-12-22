@@ -1,0 +1,25 @@
+{
+  "manifest_version": "0.3",
+  "name": "folio-review",
+  "display_name": "Folio Review",
+  "version": "3.0.0",
+  "description": "Extract financial figures and receipt fields from PDFs or page text, with page-level source evidence and arithmetic checks.",
+  "long_description": "Folio's analysis tools as a local MCP server. analyze_pdf reads a base64 PDF (up to 150 pages) and analyze_text reads page-ordered text. Both return proposed figures with amount, unit, period and the source page and line, plus arithmetic and receipt checks and review flags for anything ambiguous. Pages without a text layer are listed in needs_ocr. Everything runs on your computer; nothing is uploaded. The Folio desktop workbench adds OCR, reviewer approval and workpaper tools.",
+  "author": { "name": "Dhia Eddine Mahdaoui", "url": "https://github.com/dhia-eddine-mahdaoui" },
+  "repository": { "type": "git", "url": "https://github.com/dhia-eddine-mahdaoui/folio-review" },
+  "homepage": "https://github.com/dhia-eddine-mahdaoui/folio-review",
+  "documentation": "https://github.com/dhia-eddine-mahdaoui/folio-review#use-it-with-ai-agents-mcp",
+  "support": "https://github.com/dhia-eddine-mahdaoui/folio-review/issues",
+  "license": "MIT",
+  "keywords": ["finance", "pdf", "financial-statements", "receipts", "audit", "extraction"],
+  "server": {
+    "type": "node",
+    "entry_point": "folio-mcp.mjs",
+    "mcp_config": { "command": "node", "args": ["${__dirname}/folio-mcp.mjs"], "env": {} }
+  },
+  "tools": [
+    { "name": "analyze_pdf", "description": "Extract financial and receipt fields from a base64 PDF, with source pages and pages needing OCR." },
+    { "name": "analyze_text", "description": "Extract financial and receipt fields from page-ordered text, with source evidence." }
+  ],
+  "compatibility": { "platforms": ["win32", "darwin", "linux"], "runtimes": { "node": ">=22.0.0" } }
+}

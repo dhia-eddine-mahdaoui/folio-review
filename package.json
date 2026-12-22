@@ -8,7 +8,9 @@
     "build": "tsc --noEmit && vite build && node scripts/copy-pdf-fonts.mjs && node scripts/build-server.mjs",
     "start": "node --experimental-strip-types server/local.js",
     "test": "node --disable-warning=ExperimentalWarning --experimental-strip-types tests/review.mjs && node --disable-warning=ExperimentalWarning --experimental-strip-types tests/statements.mjs && node --disable-warning=ExperimentalWarning --experimental-strip-types tests/folio3.mjs && node --disable-warning=ExperimentalWarning --experimental-strip-types tests/service.mjs && npm run test:browser",
-    "test:browser": "playwright test"
+    "test:browser": "playwright test",
+    "build:mcp": "node scripts/build-mcp.mjs",
+    "mcp": "node dist/mcp/folio-mcp.mjs"
   },
   "dependencies": {
     "@astryxdesign/core": "0.7.16",
