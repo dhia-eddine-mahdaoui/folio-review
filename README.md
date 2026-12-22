@@ -13,6 +13,8 @@
   <img alt="Windows | Linux" src="https://img.shields.io/badge/desktop-Windows%20%7C%20Linux-1a73e8?style=flat-square">
   <img alt="MCP 2026-07-28" src="https://img.shields.io/badge/MCP-2026--07--28-6f42c1?style=flat-square">
   <img alt="Node 24" src="https://img.shields.io/badge/node-24%20LTS-339933?style=flat-square">
+  <a href="https://www.npmjs.com/package/folio-review-mcp"><img alt="npm" src="https://img.shields.io/npm/v/folio-review-mcp?style=flat-square&label=npm"></a>
+  <a href="https://glama.ai/mcp/servers/dhia-eddine-mahdaoui/folio-review"><img alt="Folio Review on Glama" src="https://glama.ai/mcp/servers/dhia-eddine-mahdaoui/folio-review/badges/score.svg"></a>
 </p>
 
 <p align="center">
